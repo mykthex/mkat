@@ -1,0 +1,34 @@
+/* XXS */
+@custom-media --xxs (min-width: 0px);
+@custom-media --xxs-only (min-width: 0px) and (max-width: 413px);
+@custom-media --xxs-to-xs (min-width: 0px) and (max-width: 413px);
+@custom-media --xxs-to-sm (min-width: 0px) and (max-width: 639px);
+@custom-media --xxs-to-md (min-width: 0px) and (max-width: 1023px);
+@custom-media --xxs-to-lg (min-width: 0px) and (max-width: 1367px);
+
+/* XS */
+@custom-media --xs (min-width: 414px);
+@custom-media --xs-only (min-width: 414px) and (max-width: 639px);
+@custom-media --xs-to-sm (min-width: 414px) and (max-width: 639px);
+@custom-media --xs-to-md (min-width: 414px) and (max-width: 1023px);
+@custom-media --xs-to-lg (min-width: 414px) and (max-width: 1367px);
+
+/* SM */
+@custom-media --sm (min-width: 640px);
+@custom-media --sm-only (min-width: 640px) and (max-width: 1023px);
+@custom-media --sm-to-md (min-width: 640px) and (max-width: 1023px);
+@custom-media --sm-to-lg (min-width: 640px) and (max-width: 1367px);
+
+/* MD */
+@custom-media --md (min-width: 1024px);
+@custom-media --md-only (min-width: 1024px) and (max-width: 1367px);
+@custom-media --md-to-lg (min-width: 1024px) and (max-width: 1367px);
+
+/* LG */
+@custom-media --lg (min-width: 1368px);
+
+/* HOVER */
+@custom-media --hover (hover: hover) and (pointer: fine);
+
+/* MOTION */
+@custom-media --motion (prefers-reduced-motion: no-preference);

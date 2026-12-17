@@ -1,0 +1,172 @@
+---
+import '../styles/reset.css';
+import '../styles/general.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+const metaTitle = `${title} | Mkat`;
+const description = 'hellow world';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta property="og:description" content={description} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:type" content="website" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <title>
+      {metaTitle}
+    </title>
+    <!-- Google Tag Manager -->
+    <script>
+      // @ts-nocheck
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-TSKRKPG8');
+    </script>
+    <!-- End Google Tag Manager -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Techno Clim",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 46.78584787330839,
+          "longitude": -71.31725080408962
+        },
+        "url": "https://technoclim.ca",
+        "telephone": "14188091537"
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TSKRKPG8"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      >
+      </iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <script>
+      // @ts-nocheck
+      ((g) => {
+        var h,
+          a,
+          k,
+          p = 'The Google Maps JavaScript API',
+          c = 'google',
+          l = 'importLibrary',
+          q = '__ib__',
+          m = document,
+          b = window;
+        b = b[c] || (b[c] = {});
+        var d = b.maps || (b.maps = {}),
+          r = new Set(),
+          e = new URLSearchParams(),
+          u = () =>
+            h ||
+            (h = new Promise(async (f, n) => {
+              await (a = m.createElement('script'));
+              e.set('libraries', [...r] + '');
+              for (k in g)
+                e.set(
+                  k.replace(/[A-Z]/g, (t) => '_' + t[0].toLowerCase()),
+                  g[k],
+                );
+              e.set('callback', c + '.maps.' + q);
+              a.src = `https://maps.${c}apis.com/maps/api/js?` + e;
+              d[q] = f;
+              a.onerror = () => (h = n(Error(p + ' could not load.')));
+              a.nonce = m.querySelector('script[nonce]')?.nonce || '';
+              m.head.append(a);
+            }));
+        d[l]
+          ? console.warn(p + ' only loads once. Ignoring:', g)
+          : (d[l] = (f, ...n) => r.add(f) && u().then(() => d[l](f, ...n)));
+      })({
+        key: 'AIzaSyDCGDy6nso8hYihc79E4hg4M60_rB5J9Ro',
+        v: 'weekly',
+        // Use the 'v' parameter to indicate the version to use (weekly, beta, alpha, etc.).
+        // Add other bootstrap parameters as needed, using camel case.
+      });
+    </script>
+    <script>
+      // @ts-nocheck
+      const images = document.querySelectorAll('.side-section');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (
+              e.intersectionRatio &&
+              !e.target.classList.contains('is-inview')
+            ) {
+              e.target.classList.add('is-inview');
+            }
+          });
+        },
+        { threshold: [0.8] },
+      );
+
+      if (images) {
+        images.forEach((image) => {
+          if (image) {
+            observer.observe(image);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+<style is:global>
+  :root {
+    --accent-light: #f5eaea;
+    --accent-dark: #1f5131;
+    --text-color: #000000;
+    --text-color-light: #ffffff;
+    --background-light: #ffffff;
+    --section-desktop-top: 96px;
+    --section-desktop-side: 72px;
+    --section-mobile-top: 36px;
+    --section-mobile-side: 20px;
+  }
+  html {
+    font-family: sans-serif;
+  }
+  body {
+    background: var(--background-light);
+  }
+</style>

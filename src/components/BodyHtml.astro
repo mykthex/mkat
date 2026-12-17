@@ -1,0 +1,97 @@
+---
+interface Props {
+  text: string;
+  alignCenter?: boolean;
+  textColor?: "light" | "dark";
+}
+
+const { text, alignCenter, textColor = 'dark' } = Astro.props;
+---
+
+<div
+  class="body-html"
+  set:html={text}
+  style={{ textAlign: alignCenter ? "center" : "left", color: textColor === "light" ? "white" : "black" }}
+/>
+<style is:global>
+  .body-html {
+    font-family: "Open Sans", sans-serif;
+
+    a {
+      color: var(--textColor);
+      border-bottom: 1px solid var(--textColor);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      display: inline;
+      align-items: center;
+      overflow-wrap: break-word;
+      line-height: 1.32;
+      padding-bottom: 1px;
+      hyphens: auto;
+      transition: background 300ms;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      &:active {
+        background: rgba(255, 255, 255, 0.03);
+      }
+    }
+
+    h2 {
+      color: var(--textColor);
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 28px;
+
+      @media (--xxs-to-sm) {
+        font-size: 24px;
+      }
+    }
+
+    h3 {
+      color: var(--textColor);
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 24px;
+
+      @media (--xxs-to-sm) {
+        font-size: 20px;
+      }
+    }
+
+    ul,
+    ol,
+    p {
+      color: var(--textColor);
+      font-size: 21px;
+
+      @media (--xxs-to-sm) {
+        font-size: 17px;
+      }
+    }
+
+    ul {
+      list-style: circle;
+      padding-left: 30px;
+      margin-bottom: 24px;
+      li {
+        margin-bottom: 5px;
+      }
+    }
+
+    p {
+      line-height: 1.4;
+      margin-bottom: 24px;
+      font-size: 21px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      @media (--xxs-to-sm) {
+        font-size: 17px;
+      }
+    }
+  }
+</style>
