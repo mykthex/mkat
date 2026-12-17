@@ -67,12 +67,12 @@ export default defineConfig(
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
-          'argsIgnorePattern': '^_',
-          'varsIgnorePattern': '^_',
-          'caughtErrorsIgnorePattern': '^_',
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
         },
       ],
-      'indent': [
+      indent: [
         2,
         2,
         {
@@ -88,8 +88,8 @@ export default defineConfig(
         250,
         2,
         {
-          'ignoreUrls': true,
-          'ignoreComments': true,
+          ignoreUrls: true,
+          ignoreComments: true,
         },
       ],
       'arrow-parens': ['error', 'always'],
@@ -110,8 +110,8 @@ export default defineConfig(
       'no-param-reassign': [
         'error',
         {
-          'props': true,
-          'ignorePropertyModificationsFor': ['state', 'draft'],
+          props: true,
+          ignorePropertyModificationsFor: ['state', 'draft'],
         },
       ],
       'jsx-a11y/aria-props': 2,
@@ -120,7 +120,7 @@ export default defineConfig(
         'error',
         {
           'newlines-between': 'always',
-          'groups': [
+          groups: [
             'builtin',
             'external',
             'internal',
@@ -131,69 +131,19 @@ export default defineConfig(
             'object',
             'type',
           ],
-          'alphabetize': {
-            'order':
+          alphabetize: {
+            order:
               'asc' /* sort in ascending order. Options: ['ignore', 'asc', 'desc'] */,
-            'caseInsensitive': true /* ignore case. Options: [true, false] */,
+            caseInsensitive: true /* ignore case. Options: [true, false] */,
           },
-          'pathGroups': [
+          pathGroups: [
             {
-              'pattern': 'react',
-              'group': 'builtin',
-              'position': 'before',
-            },
-            {
-              'pattern': '@cbcradcan/vsix*',
-              'group': 'external',
-              'position': 'after',
-            },
-            {
-              'pattern': '@cbcradcan/**',
-              'group': 'external',
-              'position': 'after',
-            },
-            {
-              'pattern': '@vsix*',
-              'group': 'external',
-              'position': 'after',
-            },
-            {
-              'pattern': '#assets/**',
-              'group': 'internal',
-              'position': 'after',
-            },
-            {
-              'pattern': '#boot/**',
-              'group': 'internal',
-              'position': 'after',
-            },
-            {
-              'pattern': '#bff/**',
-              'group': 'internal',
-              'position': 'after',
-            },
-            {
-              'pattern': '#lib/**',
-              'group': 'internal',
-              'position': 'after',
-            },
-            {
-              'pattern': '#middlewares/**',
-              'group': 'internal',
-              'position': 'after',
-            },
-            {
-              'pattern': '#containers/**',
-              'group': 'internal',
-              'position': 'after',
-            },
-            {
-              'pattern': '#components/**',
-              'group': 'internal',
-              'position': 'after',
+              pattern: 'react',
+              group: 'builtin',
+              position: 'before',
             },
           ],
-          'pathGroupsExcludedImportTypes': ['react'],
+          pathGroupsExcludedImportTypes: ['react'],
         },
       ],
       'jsx-a11y/label-has-associated-control': 2,
@@ -207,7 +157,7 @@ export default defineConfig(
       'prefer-template': 2,
       'class-methods-use-this': 0,
       'react/forbid-prop-types': 0,
-      'react/jsx-max-props-per-line': [1, { 'maximum': 1 }],
+      'react/jsx-max-props-per-line': [1, { maximum: 1 }],
       'react/jsx-first-prop-new-line': [2, 'multiline'],
       'react/jsx-no-target-blank': 0,
       'react/jsx-sort-props': [
@@ -236,7 +186,7 @@ export default defineConfig(
       'react/function-component-definition': [
         1,
         {
-          'namedComponents': 'arrow-function',
+          namedComponents: 'arrow-function',
         },
       ],
       '@typescript-eslint/no-empty-interface': 'off',
@@ -254,24 +204,24 @@ export default defineConfig(
         'error',
         'ignorePackages',
         {
-          'js': 'never',
-          'ts': 'never',
-          'tsx': 'never',
+          js: 'never',
+          ts: 'never',
+          tsx: 'never',
         },
       ],
     },
     settings: {
-      'react': {
-        'version': '19',
+      react: {
+        version: '19',
       },
       'import/extensions': ['.js', '.jsx', '.ts', '.tsx', '.astro'],
       'import/resolver': {
-        'node': {
-          'extensions': ['.ts', '.tsx', '.js', '.astro'],
-          'moduleDirectory': ['appOhdio', 'node_modules'],
+        node: {
+          extensions: ['.ts', '.tsx', '.js', '.astro'],
+          moduleDirectory: ['appOhdio', 'node_modules'],
         },
-        'typescript': {
-          'project': './tsconfig.json',
+        typescript: {
+          project: './tsconfig.json',
         },
       },
     },
@@ -284,10 +234,5 @@ export default defineConfig(
       'no-multiple-empty-lines': ['error', { max: 1, maxBOF: 0, maxEOF: 0 }],
     },
   },
-  globalIgnores([
-    'dist',
-    '.astro',
-    'tsconfig.json',
-    'eslint.config.ts',
-  ]),
+  globalIgnores(['dist', '.astro', 'tsconfig.json', 'eslint.config.ts']),
 );
